@@ -5,6 +5,80 @@ import { join } from 'node:path';
 
 const LOG_FILE = join(process.cwd(), 'logs', 'job_parse_failures.jsonl');
 
+const PW_TIMEOUT_MS = 30_000;
+
+interface PwBrowser {
+  isConnected: () => boolean;
+  close: () => Promise<void>;
+  newContext: (options?: {
+    userAgent?: string;
+  }) => Promise<{
+    newPage: () => Promise<{
+      goto: (u: string, o?: Record<string, unknown>) => Promise<unknown>;
+      title: () => Promise<string>;
+      waitForFunction: (fn: () => boolean, o?: Record<string, unknown>) => Promise<unknown>;
+      waitForTimeout: (ms: number) => Promise<void>;
+      content: () => Promise<string>;
+      close: () => Promise<void>;
+    }>;
+    close: () => Promise<void>;
+  }>;
+}
+
+let pwBrowser: PwBrowser | null = null;
+
+async function getBrowser(): Promise<PwBrowser> {
+  if (pwBrowser?.isConnected() === true) {
+    return pwBrowser;
+  }
+  const { chromium } = await import('playwright');
+  pwBrowser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  return pwBrowser;
+}
+
+async function closeBrowser(): Promise<void> {
+  if (pwBrowser !== null) {
+    await pwBrowser.close().catch(() => {});
+    pwBrowser = null;
+  }
+}
+
+function isCloudflareChallenge(html: string): boolean {
+  return (
+    html.includes('Just a moment') ||
+    html.includes('cf-browser-verify') ||
+    html.includes('challenge-platform')
+  );
+}
+
+async function fetchWithPlaywright(url: string): Promise<string> {
+  const browser = await getBrowser();
+  const context = await browser.newContext({
+    userAgent:
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+  });
+  const page = await context.newPage();
+  try {
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 15000 }).catch(() => {});
+    if (
+      await page
+        .title()
+        .then((t) => isCloudflareChallenge(`<title>${t}</title>`))
+        .catch(() => false)
+    ) {
+      await page
+        .waitForFunction(() => !document.title.includes('Just a moment'), { timeout: PW_TIMEOUT_MS })
+        .catch(() => {});
+      await page.waitForTimeout(2000);
+    }
+    const html = await page.content();
+    return html;
+  } finally {
+    await page.close().catch(() => {});
+    await context.close().catch(() => {});
+  }
+}
+
 function logParseFailure(entry: { url: string; source: string; reason: string; strategy?: string }): string {
   const logId = `JOB-${crypto.randomUUID().slice(0, 8)}`;
   const logLine = `${JSON.stringify({ logId, timestamp: new Date().toISOString(), ...entry })}\n`;
@@ -125,10 +199,20 @@ export async function fetchJobDescriptionFromUrl(
 
   // Generic web scraping for other job sites
   try {
-    const html = await fetch(url, {
+    let html: string;
+    const simpleResponse = await fetch(url, {
       signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
       headers: BROWSER_HEADERS,
-    }).then((d) => d.text());
+    });
+    html = await simpleResponse.text();
+    if (isCloudflareChallenge(html)) {
+      try {
+        html = await fetchWithPlaywright(url);
+      } catch {
+        const logId = logParseFailure({ url, source, reason: 'Cloudflare challenge could not be bypassed' });
+        return { content: null, logId };
+      }
+    }
 
     const $ = cheerio.load(html);
 
@@ -200,3 +284,10 @@ export async function fetchJobDescriptionFromUrl(
     return { content: null, logId };
   }
 }
+
+process.once('SIGTERM', () => {
+  void closeBrowser();
+});
+process.once('SIGINT', () => {
+  void closeBrowser();
+});

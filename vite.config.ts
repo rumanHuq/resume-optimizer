@@ -11,6 +11,7 @@ const productionPlugins = () => [netlify()];
 
 const config = defineConfig({
   server: { port: 8080 },
+  optimizeDeps: { exclude: ['playwright', 'playwright-core'] },
   plugins: [
     viteTsConfigPaths({ projects: ['./tsconfig.json'] }),
     tanstackStart(),
