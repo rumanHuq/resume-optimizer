@@ -65,7 +65,7 @@ export const SuitabilityResult: React.FC<SuitabilityResultProps> = ({ data, jobD
   const atsScore = data.atsCompatibilityPercentage ?? 0;
 
   const handleDownloadJson = () => {
-    downloadFile(JSON.stringify(data, null, 2), 'ast_score.json', 'application/json');
+    downloadFile(JSON.stringify(data, null, 2), 'ats_score.json', 'application/json');
   };
 
   const handleDownloadJobDescription = () => {

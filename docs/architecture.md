@@ -2,7 +2,7 @@
 
 ## Overview
 
-AST Scorer is a fullstack React application for CV/job-fit analysis. Users upload a CV (PDF or markdown), provide a job description (via LinkedIn URL or pasted text), and receive an AI-powered suitability score with detailed breakdown.
+ATS Scorer is a fullstack React application for CV/job-fit analysis. Users upload a CV (PDF or markdown), provide a job description (via LinkedIn URL or pasted text), and receive an AI-powered suitability score with detailed breakdown.
 
 Built with **TanStack React Start** (SSR framework on Vite), deployed on **Netlify**.
 

@@ -2,18 +2,18 @@ import { aiModels } from '@/constants/constants';
 import { cvPdfSchema, linkedinJobUrlSchema } from '@/schemas/schemas';
 import { isDev } from '@/utils/env-utils';
 import {
-  Button,
-  FileInput,
-  Group,
-  Modal,
-  Paper,
-  SegmentedControl,
-  Select,
-  Stack,
-  Text,
-  TextInput,
-  Textarea,
-  Title,
+    Button,
+    FileInput,
+    Group,
+    Modal,
+    Paper,
+    SegmentedControl,
+    Select,
+    Stack,
+    Text,
+    TextInput,
+    Textarea,
+    Title,
 } from '@mantine/core';
 import { IconBrandLinkedin, IconFileCv, IconSparkles } from '@tabler/icons-react';
 import { useForm } from '@tanstack/react-form';
@@ -74,7 +74,7 @@ export const CvUploadForm: React.FC<CvUploadFormProps> = ({ onSubmit, isLoading 
     <Paper shadow='sm' radius='md' p='xl' withBorder>
       <Stack gap='lg'>
         <div>
-          <Title order={3}>AST Scorer</Title>
+          <Title order={3}>ATS Scorer</Title>
           <Text c='dimmed' size='sm'>
             Upload your CV and the Job URL to get started.
           </Text>

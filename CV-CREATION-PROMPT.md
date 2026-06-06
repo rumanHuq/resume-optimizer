@@ -1,4 +1,4 @@
-Act as a career coach. Keep the structure. Only focus on text content. Alter the Experience, and Skills sections on top of Base experience section based on the AST score. Alter other sections where it is indicated, Provide a raw markdown keeping the structure intact and alter with revisions. Do not leave anything
+Act as a career coach. Keep the structure. Only focus on text content. Alter the Experience, and Skills sections on top of Base experience section based on the ATS score, the feedback, and candidate advince. Alter other sections where it is indicated, Provide a raw markdown keeping the structure intact and alter with revisions. Always say, based in JOB_LOCATION, and extract the job location from job description. If you cannot, leave it as <FILL_CITY>. Never add citation. Do not leave anything.
 
 **Avoid**
 - Do not change formats
@@ -27,7 +27,7 @@ Act as a career coach. Keep the structure. Only focus on text content. Alter the
 
 <br>
 
-**Client: Flow Festival mobile application** | Feb 2025 – Dec 2025
+**Client: Flow Festival, & Tuska Festival** | Feb 2023 – Dec 2025
 - Architecture & Rebuild: Led the architecture and implementation of key application modules, significantly improving app
 stability and performance (e.g., reducing crash rates during peak usage).
 - Real-Time Features: Developed and optimized complex real-time features including personalized schedules, live push
@@ -36,6 +36,9 @@ notifications, and geolocation-based services.
 utilizing robust state management and efficient data throttling.
 - Deployment Excellence: Managed the full app lifecycle through CI/CD pipelines (GitLab/Bitbucket), ensuring timely delivery
 to iOS and Android stores.
+- Mobile Development: Developed a cross-platform mobile app using React Native, providing real-time event updates and
+- Performance Optimization: Integrated live data synchronization via RESTful APIs, ensuring high performance during peak
+- Team Leadership: Contributed to sprint planning, trained junior developers, and enforced code quality standards.
 
 **Client: DNA (Telecom)** | Nov 2023 – Jan 2025
 - Architected the Frontend: Designed and built a scalable B2B mobile application using React Native and TypeScript.
@@ -44,11 +47,6 @@ to iOS and Android stores.
 structure synchronization via RESTful APIs and SQL database integrations.
 - Code Quality & Leadership: Established a unified codebase, conducted rigorous code reviews, and managed task tracking via
 JIRA with strict adherence to Agile principles.
-
-**Client: Tuska Festival** | Feb 2023 – Oct 2023
-- Mobile Development: Developed a cross-platform mobile app using React Native, providing real-time event updates and
-- Performance Optimization: Integrated live data synchronization via RESTful APIs, ensuring high performance during peak
-- Team Leadership: Contributed to sprint planning, trained junior developers, and enforced code quality standards.
 
 ---
 <br>
@@ -104,8 +102,18 @@ automation tools, reducing onboarding time for new engineers.
   : <span class="iconify" data-icon="tabler:brand-github"></span> [github.com/rumanHuq](https://github.com/rumanHuq)
   : <span class="iconify" data-icon="tabler:mail"></span> [rumanbsl@gmail.com](mailto:rumanbsl@gmail.com)
 
-## **About Me**
-[Revised text incorporating Warsaw relocation, Finnish citizenship/EU work eligibility, and relevant JD keywords]
+## **Professional Summary**
+[Revised text incorporating Located in <COMPANY_CITY>, Finnish citizenship/EU work eligibility, and relevant JD keywords. Condensed]
+
+## **Skills**
+- **Languages:** [Revised list]
+- **Frontend Frameworks:** [Revised list]
+- **State Management & Data:** [Revised list]
+- **Backend, Databases & Cloud:** [Revised list]
+- **Security & Analytics:** [Revised list]
+- **Testing & Tooling:** [Revised list]
+- **Methodologies:** [Revised list]
+- **Additional Tools:** [Revised list]
 
 ## Experience
 
@@ -115,7 +123,7 @@ automation tools, reducing onboarding time for new engineers.
 
 <br>
 
-**Client: Flow Festival mobile application** | Feb 2025 – Dec 2025
+**Client: Flow Festival, Tuska Festival** | Feb 2023 – Dec 2025
 - [Revised bullet point]
 - [Revised bullet point]
 - [Revised bullet point]
@@ -124,12 +132,6 @@ automation tools, reducing onboarding time for new engineers.
 
 **Client: DNA (Telecom)** | Nov 2023 – Jan 2025
 - [Revised bullet point]
-- [Revised bullet point]
-- [Revised bullet point]
-- [Revised bullet point]
-
-
-**Client: Tuska Festival** | Feb 2023 – Oct 2023
 - [Revised bullet point]
 - [Revised bullet point]
 - [Revised bullet point]
@@ -166,16 +168,6 @@ automation tools, reducing onboarding time for new engineers.
 - [Revised bullet point]
 - [Revised bullet point]
 
-## **Skills**
-- **Languages:** [Revised list]
-- **Frontend Frameworks:** [Revised list]
-- **State Management & Data:** [Revised list]
-- **Backend, Databases & Cloud:** [Revised list]
-- **Security & Analytics:** [Revised list]
-- **Testing & Tooling:** [Revised list]
-- **Methodologies:** [Revised list]
-- **Additional Tools:** [Revised list]
-
 ## **Education**
 **BBA in Business Information Technology**
 : **2013 – 2017**
@@ -194,10 +186,11 @@ Lapland University of Applied Science
 
 ```
 **Input files:**
-* **AST Score:** `ast_score.json`
+* **ATS Score:** `ats_score.json`
 * **Job Description:** `linkedInJobPageMarkdown.md`
 
 **Output:**
+ - Maximum of 620 words after stripping markdown syntax
  - updated-resume.md
  - Maximum content length should be within A4 page
  - *RAW* markdown as in .md
