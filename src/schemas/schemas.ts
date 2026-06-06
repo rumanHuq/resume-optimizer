@@ -1,24 +1,15 @@
 import { aiModels } from '@/constants/constants';
-import { getJobId } from '@/utils/utils';
 import { z } from 'zod';
 
 export const cvPdfSchema = z.object({
   file: z.instanceof(File, { message: 'File is required' }).refine((f) => f.size > 0, 'File cannot be empty'),
 });
-export const linkedinJobUrlSchema = z.url().refine(
-  (link) => {
-    if (typeof link !== 'string') return false;
-    const jobId = getJobId(link);
-    if (jobId === null || !/^\d+$/.test(jobId)) return false;
 
-    return true;
-  },
-  { message: 'Invalid LinkedIn job URL' },
-);
+export const jobUrlSchema = z.string().url({ message: 'Invalid job URL' });
 
 export const cvAnalyzerformSchema = z.object({
   cvPDF: z.instanceof(File),
-  linkedJobUrl: linkedinJobUrlSchema,
+  jobUrl: jobUrlSchema,
   aiModel: z.enum(aiModels),
 });
 
@@ -42,6 +33,6 @@ export const jobSuitabilitySchema = z.object({
 });
 
 // Extract the TypeScript type from the schema
-export type LinkedinJobUrlSchema = z.infer<typeof linkedinJobUrlSchema>;
+export type JobUrlSchema = z.infer<typeof jobUrlSchema>;
 export type CvAnalyzerformSchema = z.infer<typeof cvAnalyzerformSchema>;
 export type JobSuitabilitySchema = z.infer<typeof jobSuitabilitySchema>;

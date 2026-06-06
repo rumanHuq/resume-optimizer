@@ -1,27 +1,27 @@
 import { aiModels } from '@/constants/constants';
-import { cvPdfSchema, linkedinJobUrlSchema } from '@/schemas/schemas';
+import { cvPdfSchema, jobUrlSchema } from '@/schemas/schemas';
 import { isDev } from '@/utils/env-utils';
 import {
-    Button,
-    FileInput,
-    Group,
-    Modal,
-    Paper,
-    SegmentedControl,
-    Select,
-    Stack,
-    Text,
-    TextInput,
-    Textarea,
-    Title,
+  Button,
+  FileInput,
+  Group,
+  Modal,
+  Paper,
+  SegmentedControl,
+  Select,
+  Stack,
+  Text,
+  TextInput,
+  Textarea,
+  Title,
 } from '@mantine/core';
-import { IconBrandLinkedin, IconFileCv, IconSparkles } from '@tabler/icons-react';
+import { IconExternalLink, IconFileCv, IconSparkles } from '@tabler/icons-react';
 import { useForm } from '@tanstack/react-form';
 import { useState } from 'react';
 import { onPdfRemove, onPdfUpload } from './utils';
 
 interface CvUploadFormProps {
-  onSubmit: (props: { linkedInUrl: string; jobDescription?: string; aiModel: string }) => void;
+  onSubmit: (props: { jobUrl: string; jobDescription?: string; aiModel: string }) => void;
   isLoading: boolean;
 }
 
@@ -35,29 +35,30 @@ export const CvUploadForm: React.FC<CvUploadFormProps> = ({ onSubmit, isLoading 
   const [descError, setDescError] = useState('');
   const [confirmModalOpen, setConfirmModalOpen] = useState(false);
   const [pendingMode, setPendingMode] = useState<'url' | 'description' | null>(null);
+
   const form = useForm({
     defaultValues: {
       cvPDF: undefined as unknown as undefined | File,
-      linkedJobUrl: '',
+      jobUrl: '',
       jobDescription: '',
       aiModel: defaultAiModel,
     },
     onSubmit: ({ value }) => {
-      const { linkedJobUrl, jobDescription, aiModel } = value;
+      const { jobUrl, jobDescription, aiModel } = value;
       if (jobInputMode === 'url') {
-        if (linkedJobUrl === '') {
-          setUrlError('LinkedIn URL is required');
+        if (jobUrl === '') {
+          setUrlError('Job URL is required');
           return;
         }
         try {
-          linkedinJobUrlSchema.parse(linkedJobUrl);
+          jobUrlSchema.parse(jobUrl);
         } catch {
-          setUrlError('Invalid LinkedIn job URL');
+          setUrlError('Invalid job URL');
           return;
         }
         setUrlError('');
         setDescError('');
-        void onSubmit({ aiModel, linkedInUrl: linkedJobUrl });
+        void onSubmit({ aiModel, jobUrl });
       } else {
         if (jobDescription === '' || jobDescription.trim() === '') {
           setDescError('Job description is required');
@@ -65,7 +66,7 @@ export const CvUploadForm: React.FC<CvUploadFormProps> = ({ onSubmit, isLoading 
         }
         setUrlError('');
         setDescError('');
-        void onSubmit({ aiModel, linkedInUrl: '', jobDescription });
+        void onSubmit({ aiModel, jobUrl: '', jobDescription });
       }
     },
   });
@@ -74,7 +75,7 @@ export const CvUploadForm: React.FC<CvUploadFormProps> = ({ onSubmit, isLoading 
     <Paper shadow='sm' radius='md' p='xl' withBorder>
       <Stack gap='lg'>
         <div>
-          <Title order={3}>ATS Scorer</Title>
+          <Title order={3}>Rate my resume!</Title>
           <Text c='dimmed' size='sm'>
             Upload your CV and the Job URL to get started.
           </Text>
@@ -114,11 +115,11 @@ export const CvUploadForm: React.FC<CvUploadFormProps> = ({ onSubmit, isLoading 
                 value={jobInputMode}
                 onChange={(val) => {
                   const newMode = val as 'url' | 'description';
-                  const hasLinkedInUrl = form.getFieldValue('linkedJobUrl').trim() !== '';
+                  const hasJobUrl = form.getFieldValue('jobUrl').trim() !== '';
                   const hasJobDescription = form.getFieldValue('jobDescription').trim() !== '';
 
                   const willLoseContent =
-                    (jobInputMode === 'url' && newMode === 'description' && hasLinkedInUrl) ||
+                    (jobInputMode === 'url' && newMode === 'description' && hasJobUrl) ||
                     (jobInputMode === 'description' && newMode === 'url' && hasJobDescription);
 
                   if (willLoseContent) {
@@ -128,12 +129,12 @@ export const CvUploadForm: React.FC<CvUploadFormProps> = ({ onSubmit, isLoading 
                     setJobInputMode(newMode);
                     setUrlError('');
                     setDescError('');
-                    if (newMode === 'url') form.setFieldValue('linkedJobUrl', '');
+                    if (newMode === 'url') form.setFieldValue('jobUrl', '');
                     else form.setFieldValue('jobDescription', '');
                   }
                 }}
                 data={[
-                  { label: 'LinkedIn URL', value: 'url' },
+                  { label: 'Job URL', value: 'url' },
                   { label: 'Job Description', value: 'description' },
                 ]}
                 fullWidth
@@ -142,12 +143,12 @@ export const CvUploadForm: React.FC<CvUploadFormProps> = ({ onSubmit, isLoading 
             </div>
             {jobInputMode === 'url' ? (
               <form.Field
-                name='linkedJobUrl'
+                name='jobUrl'
                 children={(field) => (
                   <TextInput
-                    label='LinkedIn Job URL'
-                    placeholder='https://www.linkedin.com/jobs/...'
-                    leftSection={<IconBrandLinkedin size={16} />}
+                    label='Job URL'
+                    placeholder='https://...'
+                    leftSection={<IconExternalLink size={16} />}
                     value={field.state.value}
                     onChange={(e) => {
                       field.handleChange(e.target.value);
@@ -212,22 +213,28 @@ export const CvUploadForm: React.FC<CvUploadFormProps> = ({ onSubmit, isLoading 
               )}
             />
             <form.Subscribe
-              selector={(state) => [state.canSubmit, state.isSubmitting]}
-              children={([canSubmit, isSubmitting]) => (
-                <Group justify='flex-end' mt='md'>
-                  <Button
-                    type='submit'
-                    variant='gradient'
-                    gradient={{ from: 'red', to: 'blue', deg: 90 }}
-                    disabled={!canSubmit || isSubmitting || isLoading || !isFileUploaded}
-                    mt={16}
-                    w={'100%'}
-                    rightSection={<IconSparkles size={18} stroke={1.5} />}
-                  >
-                    {isSubmitting || isLoading ? 'Analyzing...' : 'Get ATS Score'}
-                  </Button>
-                </Group>
-              )}
+              selector={(state) => [state.canSubmit, state.isSubmitting, state.values]}
+              children={([canSubmit, isSubmitting, values]) => {
+                const canSubmit_ = canSubmit === true;
+                const isSubmitting_ = isSubmitting === true;
+                const v = values as { jobUrl: string; jobDescription: string };
+                const hasInput = jobInputMode === 'url' ? v.jobUrl !== '' : v.jobDescription !== '';
+                return (
+                  <Group justify='flex-end' mt='md'>
+                    <Button
+                      type='submit'
+                      variant='gradient'
+                      gradient={{ from: 'red', to: 'blue', deg: 90 }}
+                      disabled={!canSubmit_ || isSubmitting_ || isLoading || !isFileUploaded || !hasInput}
+                      mt={16}
+                      w={'100%'}
+                      rightSection={<IconSparkles size={18} stroke={1.5} />}
+                    >
+                      {isSubmitting_ || isLoading ? 'Analyzing...' : 'Get ATS Score'}
+                    </Button>
+                  </Group>
+                );
+              }}
             />
           </Stack>
         </form>
@@ -242,8 +249,8 @@ export const CvUploadForm: React.FC<CvUploadFormProps> = ({ onSubmit, isLoading 
       >
         <Text mb='lg'>
           {pendingMode === 'description'
-            ? 'Your LinkedIn URL will be cleared if you switch to Job Description.'
-            : 'Your Job Description will be cleared if you switch to LinkedIn URL.'}
+            ? 'Your Job URL will be cleared if you switch to Job Description.'
+            : 'Your Job Description will be cleared if you switch to Job URL.'}
         </Text>
         <Group justify='flex-end'>
           <Button variant='default' onClick={() => setConfirmModalOpen(false)}>
@@ -255,7 +262,7 @@ export const CvUploadForm: React.FC<CvUploadFormProps> = ({ onSubmit, isLoading 
                 setJobInputMode(pendingMode);
                 setUrlError('');
                 setDescError('');
-                if (pendingMode === 'url') form.setFieldValue('linkedJobUrl', '');
+                if (pendingMode === 'url') form.setFieldValue('jobUrl', '');
                 else form.setFieldValue('jobDescription', '');
               }
               setConfirmModalOpen(false);

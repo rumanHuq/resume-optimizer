@@ -4,9 +4,8 @@ import { z } from 'zod';
 import { db } from '@/api/db';
 import type { AiModel } from '@/constants/constants';
 import { aiModels } from '@/constants/constants';
-import { linkedinJobUrlSchema } from '@/schemas/schemas';
 import { aiResponse } from '@/utils/server-only-utils';
-import { getLinkedInJobMarkDown } from '@/utils/utils';
+import { fetchJobDescriptionFromUrl } from '@/utils/utils';
 
 export const Route = createFileRoute('/api/ast-scorer')({
   server: {
@@ -14,29 +13,39 @@ export const Route = createFileRoute('/api/ast-scorer')({
       POST: async ({ request }) => {
         try {
           const {
-            linkedInUrl,
+            jobUrl,
             jobDescription,
             aiModel,
-          }: { linkedInUrl: string; jobDescription?: string; aiModel: AiModel } = await request.json();
+          }: { jobUrl: string; jobDescription?: string; aiModel: AiModel } = await request.json();
           z.enum(aiModels).parse(aiModel);
 
-          const hasLinkedInUrl = linkedInUrl !== '';
+          const hasUrl = jobUrl !== '';
           const hasJobDescription = jobDescription !== undefined && jobDescription !== '';
-          if (hasLinkedInUrl === hasJobDescription) {
-            return new Response('Provide either LinkedIn URL or Job Description, not both', { status: 400 });
+          if (hasUrl === hasJobDescription) {
+            return new Response('Provide either a Job URL or Job Description, not both', { status: 400 });
           }
 
           let jobContent: string;
-          if (hasLinkedInUrl) {
-            const linkedInJobUrl = linkedinJobUrlSchema.parse(linkedInUrl);
-            const fetchedContent = await getLinkedInJobMarkDown(linkedInJobUrl);
+          let jobTitle: string | undefined;
+          let jobLocation: string | undefined;
+          if (hasUrl) {
             if (db.cvMarkDown.length === 0) {
               return new Response('Please reupload the pdf and try again', { status: 500 });
             }
-            if (fetchedContent === undefined || fetchedContent === '') {
-              return new Response('Linked In Job page markdown failed', { status: 500 });
+            const result = await fetchJobDescriptionFromUrl(jobUrl);
+            if (result.content === null) {
+              return new Response(
+                JSON.stringify({
+                  error:
+                    'Could not parse job description from the URL. Please paste the job description manually.',
+                  logId: result.logId,
+                }),
+                { status: 400, headers: { 'Content-Type': 'application/json', 'X-Log-Id': result.logId } },
+              );
             }
-            jobContent = fetchedContent;
+            jobContent = result.content;
+            jobTitle = result.title;
+            jobLocation = result.location;
           } else {
             const raw = jobDescription!.trim();
             if (raw === '') {
@@ -47,6 +56,12 @@ export const Route = createFileRoute('/api/ast-scorer')({
           const resp = aiResponse(aiModel, jobContent, db.cvMarkDown);
           const headers = new Headers(resp.headers);
           headers.set('X-Job-Description', btoa(encodeURIComponent(jobContent)));
+          if (jobTitle !== undefined) {
+            headers.set('X-Job-Title', btoa(encodeURIComponent(jobTitle)));
+          }
+          if (jobLocation !== undefined) {
+            headers.set('X-Job-Location', btoa(encodeURIComponent(jobLocation)));
+          }
           return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
         } catch (error) {
           console.log(error);

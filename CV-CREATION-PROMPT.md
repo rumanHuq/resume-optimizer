@@ -23,11 +23,11 @@ Act as a career coach. Keep the structure. Only focus on text content. Alter the
 
 **Senior Software Developer - Consultant**
 : **Tieto Oyj**
-: **Feb 2023 – Dec 2025**
+: **Feb 2023 – Jan 2026**
 
 <br>
 
-**Client: Flow Festival, & Tuska Festival** | Feb 2023 – Dec 2025
+**Client: Flow Festival, & Tuska Festival** | Feb 2023 – Jan 2026
 - Architecture & Rebuild: Led the architecture and implementation of key application modules, significantly improving app
 stability and performance (e.g., reducing crash rates during peak usage).
 - Real-Time Features: Developed and optimized complex real-time features including personalized schedules, live push
@@ -119,11 +119,11 @@ automation tools, reducing onboarding time for new engineers.
 
 **Senior Software Developer - Consultant**
 : **Tieto Oyj**
-: **Feb 2023 – Dec 2025**
+: **Feb 2023 – Jan 2026**
 
 <br>
 
-**Client: Flow Festival, Tuska Festival** | Feb 2023 – Dec 2025
+**Client: Flow Festival, Tuska Festival** | Feb 2023 – Jan 2026
 - [Revised bullet point]
 - [Revised bullet point]
 - [Revised bullet point]
@@ -190,7 +190,6 @@ Lapland University of Applied Science
 * **Job Description:** `linkedInJobPageMarkdown.md`
 
 **Output:**
- - Maximum of 620 words after stripping markdown syntax
  - updated-resume.md
  - Maximum content length should be within A4 page
  - *RAW* markdown as in .md

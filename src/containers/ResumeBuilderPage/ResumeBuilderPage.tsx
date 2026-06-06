@@ -50,8 +50,8 @@ export const ResumeBuilderPage = () => {
           bounds='parent'
           minHeight={300}
           maxHeight={windowHeight * 0.98}
-          onDragStop={(e, d) => setPosition({ x: d.x, y: d.y })}
-          onResize={(e, direction, ref, delta, pos) => {
+          onDragStop={(_e, d) => setPosition({ x: d.x, y: d.y })}
+          onResize={(_e, _direction, ref, _delta, pos) => {
             setSize({ width: ref.offsetWidth, height: ref.offsetHeight });
             setPosition(pos);
           }}
@@ -83,9 +83,9 @@ export const ResumeBuilderPage = () => {
 
 interface EditableBlockProps {
   text: string;
-  style: React.CSSProperties;
+  style?: React.CSSProperties;
   scale: number;
-  onCTA: () => void;
+  onCTA?: () => void;
 }
 
 const EditableBlock = ({ text, style, scale, onCTA }: EditableBlockProps) => {

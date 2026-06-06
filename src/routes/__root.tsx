@@ -29,7 +29,7 @@ export const Route = createRootRoute({
       </Provider>
     );
   },
-  notFoundComponent: (props) => {
+  notFoundComponent: () => {
     return <div>Oh shit, this does not look good</div>;
   },
 });
