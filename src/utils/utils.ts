@@ -5,7 +5,19 @@ import { join } from 'node:path';
 
 const LOG_FILE = join(process.cwd(), 'logs', 'job_parse_failures.jsonl');
 
+const isNetlify = process.env.NETLIFY === 'true' || process.env.NODE_ENV === 'production';
+
+const FETCH_TIMEOUT_MS = isNetlify ? 8_000 : 15_000;
 const PW_TIMEOUT_MS = 30_000;
+
+const abortSignalTimeout = (ms: number) => {
+  if (typeof AbortSignal.timeout === 'function') {
+    return AbortSignal.timeout(ms);
+  }
+  const controller = new AbortController();
+  setTimeout(() => controller.abort(), ms);
+  return controller.signal;
+};
 
 interface PwBrowser {
   isConnected: () => boolean;
@@ -119,8 +131,6 @@ function getLinkedInApiLink(link: string) {
   return `https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/${jobId}`;
 }
 
-const FETCH_TIMEOUT_MS = 15_000;
-
 const BROWSER_HEADERS = {
   'User-Agent':
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
@@ -139,7 +149,7 @@ const BROWSER_HEADERS = {
 
 async function parseLinkedinJobPostToMarkdown(linkedInLink: string) {
   const html = await fetch(linkedInLink, {
-    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    signal: abortSignalTimeout(FETCH_TIMEOUT_MS),
     headers: BROWSER_HEADERS,
   }).then((d) => d.text());
 
@@ -201,11 +211,19 @@ export async function fetchJobDescriptionFromUrl(
   try {
     let html: string;
     const simpleResponse = await fetch(url, {
-      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      signal: abortSignalTimeout(FETCH_TIMEOUT_MS),
       headers: BROWSER_HEADERS,
     });
     html = await simpleResponse.text();
     if (isCloudflareChallenge(html)) {
+      if (isNetlify) {
+        const logId = logParseFailure({
+          url,
+          source,
+          reason: 'Cloudflare challenge — cannot bypass in serverless environment',
+        });
+        return { content: null, logId };
+      }
       try {
         html = await fetchWithPlaywright(url);
       } catch {

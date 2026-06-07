@@ -230,7 +230,7 @@ export const CvUploadForm: React.FC<CvUploadFormProps> = ({ onSubmit, isLoading 
                       w={'100%'}
                       rightSection={<IconSparkles size={18} stroke={1.5} />}
                     >
-                      {isSubmitting_ || isLoading ? 'Analyzing...' : 'Get ATS Score'}
+                      {isSubmitting_ || isLoading ? 'Analyzing...' : 'Assess my resume'}
                     </Button>
                   </Group>
                 );
