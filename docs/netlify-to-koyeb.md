@@ -165,13 +165,13 @@ Koyeb watches your git branch and auto-deploys on push (configurable).
 
 ```bash
 # Build the Docker image
-docker build -t ast-scorer .
+docker build -t ats-scorer .
 
 # Run it
 docker run -p 8080:8080 \
   -e OPENROUTER_API_KEY=your_key \
   -e AI_MODEL=your_model \
-  ast-scorer
+  ats-scorer
 
 # Visit http://localhost:8080
 ```

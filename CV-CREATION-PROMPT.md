@@ -53,7 +53,7 @@ JIRA with strict adherence to Agile principles.
 
 **Senior Software Engineer**
 : **The Qt Company**
-: **Feb 2022 – Sep 2022**
+: **Sept 2022 – Feb 2023**
 
 - No-Code Platform Development: Led engineering of a real-time collaborative no-code platform, compiling visual UIs into
 deployable Flutter apps.
@@ -141,7 +141,7 @@ automation tools, reducing onboarding time for new engineers.
 
 **Senior Software Engineer**
 : **The Qt Company**
-: **Feb 2022 – Sep 2022**
+: **Sept 2022 – Feb 2023**
 - [Revised bullet point]
 - [Revised bullet point]
 - [Revised bullet point]

@@ -10,7 +10,7 @@
 
 ```bash
 git clone <repo-url>
-cd ast-scorer
+cd ats-scorer
 bun install
 ```
 

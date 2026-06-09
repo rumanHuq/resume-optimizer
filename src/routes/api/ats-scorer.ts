@@ -7,7 +7,7 @@ import { aiModels } from '@/constants/constants';
 import { aiResponse } from '@/utils/server-only-utils';
 import { fetchJobDescriptionFromUrl } from '@/utils/utils';
 
-export const Route = createFileRoute('/api/ast-scorer')({
+export const Route = createFileRoute('/api/ats-scorer')({
   server: {
     handlers: {
       POST: async ({ request }) => {

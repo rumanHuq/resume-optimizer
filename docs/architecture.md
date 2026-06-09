@@ -28,7 +28,7 @@ src/routes/
 ├── index.tsx               Home — ATS scoring page (/)
 ├── resume-builder.tsx      Resume builder (/resume-builder)
 └── api/
-    └── ast-scorer.ts       POST /api/ast-scorer — AI scoring endpoint
+    └── ats-scorer.ts       POST /api/ats-scorer — AI scoring endpoint
 ```
 
 Routes are file-based. After adding a route, regenerate the tree:
@@ -50,7 +50,7 @@ User Browser
     │       └── Stored in in-memory db (db.cvMarkDown)
     │
     ├── Submits job (URL or description)
-    │   └── POST /api/ast-scorer
+    │   └── POST /api/ats-scorer
     │       ├── LinkedIn URL → cheerio scrape + turndown → markdown
     │       └── Calls AI (OpenRouter/Ollama) via streamObject
     │           └── Returns structured JSON stream:
@@ -65,7 +65,7 @@ User Browser
 
 ## Key Modules
 
-### API Routes (`src/routes/api/ast-scorer.ts`)
+### API Routes (`src/routes/api/ats-scorer.ts`)
 
 Server-only HTTP handler. Receives either a LinkedIn URL (scrapes job posting) or raw job description + CV markdown. Calls AI model with a system prompt and structured output schema. Streams response back as JSON chunks.
 

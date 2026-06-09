@@ -43,7 +43,7 @@ export const HomePage = () => {
     isLoading,
     object: resultData,
     submit: submitToApi,
-  } = useObject({ api: '/api/ast-scorer', schema: jobSuitabilitySchema, fetch: customFetch });
+  } = useObject({ api: '/api/ats-scorer', schema: jobSuitabilitySchema, fetch: customFetch });
   const showResults = resultData !== undefined && Object.keys(resultData).length > 0;
 
   const parsedError =

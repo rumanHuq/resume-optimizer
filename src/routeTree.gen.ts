@@ -11,7 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ResumeBuilderRouteImport } from './routes/resume-builder'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiAstScorerRouteImport } from './routes/api/ast-scorer'
+import { Route as ApiAtsScorerRouteImport } from './routes/api/ats-scorer'
 
 const ResumeBuilderRoute = ResumeBuilderRouteImport.update({
   id: '/resume-builder',
@@ -23,40 +23,40 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAstScorerRoute = ApiAstScorerRouteImport.update({
-  id: '/api/ast-scorer',
-  path: '/api/ast-scorer',
+const ApiAtsScorerRoute = ApiAtsScorerRouteImport.update({
+  id: '/api/ats-scorer',
+  path: '/api/ats-scorer',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/resume-builder': typeof ResumeBuilderRoute
-  '/api/ast-scorer': typeof ApiAstScorerRoute
+  '/api/ats-scorer': typeof ApiAtsScorerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/resume-builder': typeof ResumeBuilderRoute
-  '/api/ast-scorer': typeof ApiAstScorerRoute
+  '/api/ats-scorer': typeof ApiAtsScorerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/resume-builder': typeof ResumeBuilderRoute
-  '/api/ast-scorer': typeof ApiAstScorerRoute
+  '/api/ats-scorer': typeof ApiAtsScorerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/resume-builder' | '/api/ast-scorer'
+  fullPaths: '/' | '/resume-builder' | '/api/ats-scorer'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/resume-builder' | '/api/ast-scorer'
-  id: '__root__' | '/' | '/resume-builder' | '/api/ast-scorer'
+  to: '/' | '/resume-builder' | '/api/ats-scorer'
+  id: '__root__' | '/' | '/resume-builder' | '/api/ats-scorer'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ResumeBuilderRoute: typeof ResumeBuilderRoute
-  ApiAstScorerRoute: typeof ApiAstScorerRoute
+  ApiAtsScorerRoute: typeof ApiAtsScorerRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -75,11 +75,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/ast-scorer': {
-      id: '/api/ast-scorer'
-      path: '/api/ast-scorer'
-      fullPath: '/api/ast-scorer'
-      preLoaderRoute: typeof ApiAstScorerRouteImport
+    '/api/ats-scorer': {
+      id: '/api/ats-scorer'
+      path: '/api/ats-scorer'
+      fullPath: '/api/ats-scorer'
+      preLoaderRoute: typeof ApiAtsScorerRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -88,7 +88,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ResumeBuilderRoute: ResumeBuilderRoute,
-  ApiAstScorerRoute: ApiAstScorerRoute,
+  ApiAtsScorerRoute: ApiAtsScorerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -40,7 +40,7 @@ The entry point is the exported function `fetchJobDescriptionFromUrl(url)`, whic
 5. Strips all non-content elements (nav, footer, ads, forms, etc.)
 6. Returns clean body text
 
-The function is called from the API route in [`src/routes/api/ast-scorer.ts`](../src/routes/api/ast-scorer.ts).
+The function is called from the API route in [`src/routes/api/ats-scorer.ts`](../src/routes/api/ats-scorer.ts).
 
 ```mermaid
 flowchart TD
@@ -464,7 +464,7 @@ Here's what happens from the moment a user submits a job URL:
 User submits URL
        │
        ▼
-API route (/api/ast-scorer) receives POST request
+API route (/api/ats-scorer) receives POST request
        │
        ├─ Extract jobUrl from request body
        │
