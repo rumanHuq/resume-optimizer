@@ -7,6 +7,7 @@ import { getJobId } from './url-utils';
 const LOG_FILE = join(process.cwd(), 'logs', 'job_parse_failures.jsonl');
 
 const isNetlify = process.env.NETLIFY === 'true' || process.env.NODE_ENV === 'production';
+const SIDECAR_URL = process.env.SIDECAR_URL || '';
 
 const FETCH_TIMEOUT_MS = isNetlify ? 8_000 : 15_000;
 const PW_TIMEOUT_MS = 30_000;
@@ -90,6 +91,16 @@ async function fetchWithPlaywright(url: string): Promise<string> {
     await page.close().catch(() => {});
     await context.close().catch(() => {});
   }
+}
+
+async function fetchWithSidecar(url: string): Promise<string> {
+  const res = await fetch(`${SIDECAR_URL}/fetch?url=${encodeURIComponent(url)}`, {
+    signal: abortSignalTimeout(25_000),
+  });
+  if (!res.ok) {
+    throw new Error(`Sidecar returned ${res.status}: ${await res.text().catch(() => 'unknown')}`);
+  }
+  return res.text();
 }
 
 function logParseFailure(entry: { url: string; source: string; reason: string; strategy?: string }): string {
@@ -189,19 +200,27 @@ export async function fetchJobDescriptionFromUrl(
     });
     html = await simpleResponse.text();
     if (isCloudflareChallenge(html)) {
-      if (isNetlify) {
+      if (isNetlify && SIDECAR_URL) {
+        try {
+          html = await fetchWithSidecar(url);
+        } catch {
+          const logId = logParseFailure({ url, source, reason: 'Sidecar fetch failed' });
+          return { content: null, logId };
+        }
+      } else if (isNetlify) {
         const logId = logParseFailure({
           url,
           source,
           reason: 'Cloudflare challenge — cannot bypass in serverless environment',
         });
         return { content: null, logId };
-      }
-      try {
-        html = await fetchWithPlaywright(url);
-      } catch {
-        const logId = logParseFailure({ url, source, reason: 'Cloudflare challenge could not be bypassed' });
-        return { content: null, logId };
+      } else {
+        try {
+          html = await fetchWithPlaywright(url);
+        } catch {
+          const logId = logParseFailure({ url, source, reason: 'Cloudflare challenge could not be bypassed' });
+          return { content: null, logId };
+        }
       }
     }
 
