@@ -1,7 +1,8 @@
 import * as cheerio from 'cheerio';
-import TurndownService from 'turndown';
 import { appendFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import TurndownService from 'turndown';
+import { getJobId } from './url-utils';
 
 const LOG_FILE = join(process.cwd(), 'logs', 'job_parse_failures.jsonl');
 
@@ -98,33 +99,6 @@ function logParseFailure(entry: { url: string; source: string; reason: string; s
   return logId;
 }
 
-export function getJobId(link: string) {
-  try {
-    const parsedUrl = new URL(link);
-
-    // Strict host check
-    if (!parsedUrl.hostname.endsWith('linkedin.com')) {
-      return null;
-    }
-
-    // Case 1: jobId is in the query parameters (e.g., currentJobId=...)
-    const currentJobId = parsedUrl.searchParams.get('currentJobId');
-    if (currentJobId !== null) return currentJobId;
-
-    // Case 2: jobId is in the path (e.g., /jobs/view/4386729468/)
-    const pathSegments = parsedUrl.pathname.split('/');
-    const viewIndex = pathSegments.indexOf('view');
-
-    if (viewIndex !== -1 && pathSegments[viewIndex + 1].length > 0) {
-      return pathSegments[viewIndex + 1];
-    }
-
-    return null;
-  } catch {
-    return null;
-  }
-}
-
 function getLinkedInApiLink(link: string) {
   const jobId = getJobId(link);
   if (typeof jobId !== 'string' || jobId.length === 0) return null;
@@ -154,13 +128,13 @@ async function parseLinkedinJobPostToMarkdown(linkedInLink: string) {
   }).then((d) => d.text());
 
   const $ = cheerio.load(html);
-  const jobTitleHtml = $('.top-card-layout__title').html();
+  const jobTitleElement = $('.top-card-layout__title');
+  const jobTitle = jobTitleElement.text().trim();
   const jobDescription = $('.show-more-less-html').html();
-  if (jobTitleHtml === null || jobDescription === null) return null;
+  if (jobTitle === '' || jobDescription === null) return null;
 
-  const jobTitle = $(jobTitleHtml).text().trim();
   const jobLocation = $('.top-card-layout__first-subline .topcard__flavor--bullet').first().text().trim();
-  const content = `<h2>${jobTitleHtml}</h2>`.concat(jobDescription);
+  const content = `<h2>${jobTitleElement.html() ?? jobTitle}</h2>`.concat(jobDescription);
   return { content, title: jobTitle, location: jobLocation !== '' ? jobLocation : undefined };
 }
 
@@ -170,6 +144,7 @@ export async function getLinkedInJobMarkDown(
   if (linkedInJobUrl.length === 0) return null;
   const turndownService = new TurndownService();
   const linkedInAPILink = getLinkedInApiLink(linkedInJobUrl);
+  console.log({ linkedInAPILink });
   if (linkedInAPILink === null) return null;
 
   const linkedInJobPageHtml = await parseLinkedinJobPostToMarkdown(linkedInAPILink);
@@ -189,18 +164,16 @@ export async function fetchJobDescriptionFromUrl(
   try {
     const parsedUrl = new URL(url);
     source = parsedUrl.hostname;
-    // Use LinkedIn-specific parsing for LinkedIn URLs
+    // Use LinkedIn API endpoint for crawlable job page
     if (parsedUrl.hostname.endsWith('linkedin.com')) {
-      const result = await getLinkedInJobMarkDown(url);
-      if (result === null) {
-        const logId = logParseFailure({
-          url,
-          source: 'linkedin',
-          reason: 'LinkedIn parsing returned no content',
-        });
-        return { content: null, logId };
+      const apiLink = getLinkedInApiLink(url);
+      if (apiLink !== null) {
+        const parsed = await parseLinkedinJobPostToMarkdown(apiLink);
+        if (parsed !== null) {
+          const content = new TurndownService().turndown(parsed.content);
+          return { content, title: parsed.title, location: parsed.location };
+        }
       }
-      return { content: result.content, title: result.title, location: result.location };
     }
   } catch {
     const logId = logParseFailure({ url, source: 'unknown', reason: 'Invalid URL' });

@@ -1,11 +1,29 @@
 import { aiModels } from '@/constants/constants';
+import { getJobId } from '@/utils/url-utils';
 import { z } from 'zod';
 
 export const cvPdfSchema = z.object({
   file: z.instanceof(File, { message: 'File is required' }).refine((f) => f.size > 0, 'File cannot be empty'),
 });
 
-export const jobUrlSchema = z.string().url({ message: 'Invalid job URL' });
+export const jobUrlSchema = z
+  .string()
+  .url({ message: 'Invalid job URL' })
+  .refine(
+    (url) => {
+      try {
+        const parsed = new URL(url);
+        if (parsed.hostname.endsWith('linkedin.com')) {
+          const jobId = getJobId(url);
+          return jobId !== null && /^\d+$/.test(jobId);
+        }
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    { message: 'Invalid LinkedIn job URL' },
+  );
 
 export const cvAnalyzerformSchema = z.object({
   cvPDF: z.instanceof(File),
