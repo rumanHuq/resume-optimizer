@@ -1,9 +1,6 @@
 export const aiModels = [
   'ministral-3:3b-instruct-2512-q4_K_M',
-  'nvidia/nemotron-3-nano-30b-a3b:free',
-  'openai/gpt-oss-120b:free',
-  'google/gemma-4-31b-it:free',
-  'nvidia/nemotron-3-super-120b-a12b:free',
+  'recursive/flint-v1.1:free',
 ] as const;
 export type AiModel = (typeof aiModels)[number];
 
