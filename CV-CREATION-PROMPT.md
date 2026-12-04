@@ -28,7 +28,7 @@ Act as a career coach. Keep the structure. Only focus on text content. Alter the
 
 - **Methodologies:** Agile, Scrum (SAFe® 6 Certified), Kanban, TDD, Clean Architecture
 
-- **Additional Tools:** Jira, Trello, Confluence
+- **AI tools:** Claude Code, Codex, OpenCode
 
 
 ```
@@ -38,7 +38,7 @@ Act as a career coach. Keep the structure. Only focus on text content. Alter the
 ```md
 ## **Experience**
 
-**Career Break**
+**Independent Software Engineer**
 : **Professional development**
 : **Feb 2026 – Present**
 
@@ -122,10 +122,6 @@ _[Client: Tuska Festival <iconify-icon icon="tabler:link" />](https://tuska.fi/e
 
 - **Engineering Leadership & Mentorship:** Led distributed development teams, enforced high code quality standards, and drove Agile development cycles utilizing SAFe 6 methodologies (**DNA Telecom**); trained junior developers on React Native performance optimization patterns and conducted strict pull-request reviews (**Tuska Festival**).
 
-
----
-<br>
-
 **Senior Software Engineer**
 : **The Qt Company**
 : **Sept 2022 – Feb 2023**
@@ -135,10 +131,6 @@ _[Client: Tuska Festival <iconify-icon icon="tabler:link" />](https://tuska.fi/e
 - Complex Architecture: Designed a TypeScript/React WYSIWYG canvas capable of synchronizing live design changes with a gRPC-powered backend using Rust, applying Object-Oriented Programming principles for reusable UI components and SDK architecture.
 
 - Team Management: Led an engineering team through the full lifecycle from ideation and research to MVP delivery, providing regular feedback and technical leadership.
-
-
----
-<br>
 
 **Senior SW / Frontend Architect**
 : **SOK**
@@ -152,10 +144,6 @@ _[Raflaamo.fi <iconify-icon icon="tabler:link" />](https://www.raflaamo.fi/fi/he
 - Collaboration: Worked closely with Product Owners and Designers to translate business goals into technical requirements, utilizing Kanban for efficient sprint management.
 
 - Mentorship: Acted as a key mentor for junior developers, conducting code reviews and guiding the team on React best practices.
-
-
----
-<br>
 
 **Fullstack Developer**
 : **Feedbackly Oy**
@@ -187,10 +175,6 @@ Lapland University of Applied Science
 - **Microsoft Certified: Azure Fundamentals (AZ-900)**
 
   : Issued Jul 2023
-
----
-<br>
-
 **Senior Software Engineer**
 : **The Qt Company**
 : **Sept 2022 – Feb 2023**
@@ -199,10 +183,6 @@ Lapland University of Applied Science
 - Complex Architecture: Designed a TypeScript/React WYSIWYG canvas capable of synchronizing live design changes with a gRPC-powered backend using Rust, applying Object-Oriented Programming principles for reusable UI components.
 
 - Team Management: Led an engineering team through the full lifecycle from ideation and research to MVP delivery.
-
-
----
-<br>
 
 **Senior SW / Frontend Architect**
 : **SOK**
@@ -216,10 +196,6 @@ _[Raflaamo.fi <iconify-icon icon="tabler:link" />](https://www.raflaamo.fi/fi/he
 - Collaboration: Worked closely with Product Owners and Designers to translate business goals into technical requirements, utilizing Kanban for efficient sprint management.
 
 - Mentorship: Acted as a key mentor for junior developers, conducting code reviews and guiding the team on React best practices.
-
-
----
-<br>
 
 **Fullstack Developer**
 : **Feedbackly Oy**
@@ -286,10 +262,6 @@ _[Raflaamo.fi <iconify-icon icon="tabler:link" />](https://www.raflaamo.fi/fi/he
 : **Feb 2026 – Present**
 - [maxumum Count 4, revised bullet point]
 
-
----
-<br>
-
 **Senior Full-Stack Consultant**
 : **Tieto Oyj**
 : **Feb 2023 – Jan 2026**
@@ -299,19 +271,11 @@ _[Client: DNA Telecom <iconify-icon icon="tabler:link" />](https://www.dna.fi/dn
 _[Client: Tuska Festival <iconify-icon icon="tabler:link" />](https://tuska.fi/en/tuska-2023-lataa-tuska-sovellus-ja-tee-ennakkotilauksesi-merch-kaupasta/)_
 - [maxumum Count 4, revised bullet point]
 
-
----
-<br>
-
 **Senior Software Engineer**
 : **The Qt Company**
 : **Sept 2022 – Feb 2023**
 
 - [maxumum Count 3, revised bullet point]
-
-
----
-<br>
 
 **Senior SW / Frontend Architect**
 : **SOK**
@@ -319,10 +283,6 @@ _[Client: Tuska Festival <iconify-icon icon="tabler:link" />](https://tuska.fi/e
 
 _[Raflaamo.fi <iconify-icon icon="tabler:link" />](https://www.raflaamo.fi/fi/helsinki)_
 - [maxumum Count 3, revised bullet point]
-
-
----
-<br>
 
 **Fullstack Developer**
 : **Feedbackly Oy**
