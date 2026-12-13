@@ -8,17 +8,17 @@ Built with **TanStack React Start** (SSR framework on Vite), deployed on **Netli
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Runtime | Bun |
-| Framework | TanStack React Start + Vite |
-| UI | Mantine v8 + Tabler Icons |
-| Routing | TanStack Router (file-based) |
-| Server State | TanStack Query |
-| Forms | TanStack Form + Zod |
-| AI | Vercel AI SDK + OpenRouter |
-| Validation | Zod |
-| Deployment | Netlify |
+| Layer        | Technology                   |
+| ------------ | ---------------------------- |
+| Runtime      | Bun                          |
+| Framework    | TanStack React Start + Vite  |
+| UI           | Mantine v8 + Tabler Icons    |
+| Routing      | TanStack Router (file-based) |
+| Server State | TanStack Query               |
+| Forms        | TanStack Form + Zod          |
+| AI           | Vercel AI SDK + OpenRouter   |
+| Validation   | Zod                          |
+| Deployment   | Netlify                      |
 
 ## Route Structure
 
@@ -72,12 +72,14 @@ Server-only HTTP handler. Receives either a LinkedIn URL (scrapes job posting) o
 ### Server Functions (`src/containers/HomePage/utils.ts`)
 
 `createServerFn` wrappers for server-only operations:
+
 - `onPdfUpload` — converts PDF to markdown via `@opendocsg/pdf2md`, stores in memory
 - `onPdfRemove` — clears stored CV
 
 ### AI Integration (`src/utils/server-only-utils.ts`)
 
 Server-only module. Uses `streamObject` from the Vercel AI SDK with a Zod schema for structured output. Supports two providers:
+
 - **OpenRouter** (primary) — configured via `OPEN_ROUTER_SDK_KEY` env var
 - **Ollama** (fallback) — local, uses `qwen2.5-coder:7b-instruct`
 
@@ -105,6 +107,7 @@ Html.tsx (shell: MantineProvider, devtools, QueryClient)
 ### HomePage
 
 Two-column layout:
+
 - **Left**: Form — PDF file input, job source toggle (URL vs description), AI model selector (dev only), submit
 - **Right**: Results — ring progress chart, matched/unmatched criteria, missing keywords, ATS issues, recruiter/candidate insights
 
@@ -146,14 +149,14 @@ The AI returns a structured object matching `jobSuitabilitySchema`:
 
 ## Configuration
 
-| File | Purpose |
-|------|---------|
-| `vite.config.ts` | Build config, port 8080, plugins |
-| `tsconfig.json` | TypeScript strict mode, path aliases |
-| `eslint.config.js` | Flat ESLint config (strict) |
-| `prettier.config.js` | Formatting rules |
-| `postcss.config.cjs` | Mantine PostCSS processing |
-| `netlify.toml` | Netlify build settings |
+| File                 | Purpose                              |
+| -------------------- | ------------------------------------ |
+| `vite.config.ts`     | Build config, port 8080, plugins     |
+| `tsconfig.json`      | TypeScript strict mode, path aliases |
+| `eslint.config.js`   | Flat ESLint config (strict)          |
+| `prettier.config.js` | Formatting rules                     |
+| `postcss.config.cjs` | Mantine PostCSS processing           |
+| `netlify.toml`       | Netlify build settings               |
 
 ## Future Concerns
 

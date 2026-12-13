@@ -2,13 +2,13 @@
 
 ## Key Commands
 
-| Command | Purpose |
-|---------|---------|
-| `bun run dev` | Start dev server (port **8080**, not typical 5173) |
-| `bun run build` | Build for production |
-| `bun run serve` | Preview production build locally |
-| `bun run deploy` | Deploy to Netlify |
-| `bunx eslint .` | Run linter (no dedicated lint script) |
+| Command          | Purpose                                            |
+| ---------------- | -------------------------------------------------- |
+| `bun run dev`    | Start dev server (port **8080**, not typical 5173) |
+| `bun run build`  | Build for production                               |
+| `bun run serve`  | Preview production build locally                   |
+| `bun run deploy` | Deploy to Netlify                                  |
+| `bunx eslint .`  | Run linter (no dedicated lint script)              |
 
 ## Tech Stack
 
@@ -29,6 +29,7 @@
 ## Linting Rules (Strict)
 
 ESLint config enforces:
+
 - `prefer-const` everywhere
 - `react/jsx-boolean-value`: `never` (use `<Component />` not `<Component={true} />`)
 - Strict TypeScript: no `any`, no `{}`, prefer `Record<string, unknown>`

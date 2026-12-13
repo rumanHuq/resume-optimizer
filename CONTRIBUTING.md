@@ -30,13 +30,13 @@ Starts the dev server on **port 8080** (not 5173). The app is served with HMR vi
 
 ## Project Scripts
 
-| Command | Purpose |
-|---------|---------|
-| `bun run dev` | Start dev server (port 8080) |
-| `bun run build` | Production build |
-| `bun run serve` | Preview production build locally |
-| `bun run deploy` | Build + deploy to Netlify |
-| `bunx eslint .` | Lint all source files |
+| Command                        | Purpose                                   |
+| ------------------------------ | ----------------------------------------- |
+| `bun run dev`                  | Start dev server (port 8080)              |
+| `bun run build`                | Production build                          |
+| `bun run serve`                | Preview production build locally          |
+| `bun run deploy`               | Build + deploy to Netlify                 |
+| `bunx eslint .`                | Lint all source files                     |
 | `bunx tanstack-start generate` | Regenerate route tree after adding routes |
 
 ## Code Standards
@@ -50,6 +50,7 @@ bunx eslint .
 ```
 
 Key enforced rules:
+
 - `prefer-const` everywhere (including destructuring)
 - No `any`, no `{}`, no `Function` — use proper TypeScript types
 - Arrow function components only (`const Foo = () => ...`)
@@ -63,6 +64,7 @@ Key enforced rules:
 ### Formatting
 
 Prettier is configured in `prettier.config.js`:
+
 - Single quotes
 - Trailing commas (all)
 - Print width 110

@@ -218,7 +218,11 @@ export async function fetchJobDescriptionFromUrl(
         try {
           html = await fetchWithPlaywright(url);
         } catch {
-          const logId = logParseFailure({ url, source, reason: 'Cloudflare challenge could not be bypassed' });
+          const logId = logParseFailure({
+            url,
+            source,
+            reason: 'Cloudflare challenge could not be bypassed',
+          });
           return { content: null, logId };
         }
       }

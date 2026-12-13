@@ -19,11 +19,11 @@ This project extracts job descriptions from URLs to feed into an AI-powered ATS 
 
 We use three strategies, tried in order:
 
-| Strategy | Fast? | Bypasses Cloudflare? | Coverage |
-|----------|-------|---------------------|----------|
-| LinkedIn API | Yes | N/A | LinkedIn only |
-| Generic fetch + Cheerio | Yes | No | Most sites without JS challenges |
-| Playwright (headless browser) | Slow (5-15s) | Yes | Any site |
+| Strategy                      | Fast?        | Bypasses Cloudflare? | Coverage                         |
+| ----------------------------- | ------------ | -------------------- | -------------------------------- |
+| LinkedIn API                  | Yes          | N/A                  | LinkedIn only                    |
+| Generic fetch + Cheerio       | Yes          | No                   | Most sites without JS challenges |
+| Playwright (headless browser) | Slow (5-15s) | Yes                  | Any site                         |
 
 ---
 
@@ -79,10 +79,10 @@ File: `src/utils/utils.ts`, function `getJobId(link)`
 
 LinkedIn job URLs come in two formats:
 
-| Format | Example |
-|--------|---------|
-| Query param | `linkedin.com/jobs/view/?currentJobId=4386729468` |
-| Path segment | `linkedin.com/jobs/view/4386729468/` |
+| Format       | Example                                           |
+| ------------ | ------------------------------------------------- |
+| Query param  | `linkedin.com/jobs/view/?currentJobId=4386729468` |
+| Path segment | `linkedin.com/jobs/view/4386729468/`              |
 
 The function parses the URL and extracts the numeric job ID using either `searchParams.get('currentJobId')` or splitting the path segments after `/view/`.
 
@@ -103,9 +103,9 @@ LinkedIn (and most job sites) block requests that don't look like a real browser
 ```typescript
 const BROWSER_HEADERS = {
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ...',
-  'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
   'Accept-Language': 'en-US,en;q=0.5',
-  'Referer': 'https://www.google.com/',
+  Referer: 'https://www.google.com/',
   'Sec-Fetch-Dest': 'document',
   'Sec-Fetch-Mode': 'navigate',
   'Sec-Fetch-Site': 'none',
@@ -115,6 +115,7 @@ const BROWSER_HEADERS = {
 ```
 
 Key headers for bypassing anti-bot measures:
+
 - `User-Agent` — identifies as a real browser
 - `Referer` — makes the request look like it came from Google
 - `Sec-Fetch-*` headers — modern browsers send these automatically
@@ -154,7 +155,7 @@ File: `src/utils/utils.ts`, lines 186-189 of `fetchJobDescriptionFromUrl`
 
 ```typescript
 const simpleResponse = await fetch(url, {
-  signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),  // 15 second timeout
+  signal: AbortSignal.timeout(FETCH_TIMEOUT_MS), // 15 second timeout
   headers: BROWSER_HEADERS,
 });
 html = await simpleResponse.text();
@@ -169,9 +170,7 @@ File: `src/utils/utils.ts`, lines 202-207
 
 ```typescript
 const rawTitle = $('title').first().text().trim();
-const title = rawTitle !== ''
-  ? rawTitle.split(' - ')[0].split(' | ')[0].trim()
-  : undefined;
+const title = rawTitle !== '' ? rawTitle.split(' - ')[0].split(' | ')[0].trim() : undefined;
 ```
 
 Job sites often format titles like `"Senior Frontend Developer - Pracuj.pl"` or `"Job Title | Company Name"`. We split on common delimiters and take only the first segment.
@@ -183,15 +182,7 @@ File: `src/utils/utils.ts`, lines 209-231
 Many job sites embed structured data as JSON-LD (Linked Data) in `<script type="application/ld+json">` tags. This data follows schema.org standards and contains job metadata:
 
 ```json
-{
-  "@type": "JobPosting",
-  "jobLocation": {
-    "@type": "Place",
-    "address": {
-      "addressLocality": "Warsaw"
-    }
-  }
-}
+{ "@type": "JobPosting", "jobLocation": { "@type": "Place", "address": { "addressLocality": "Warsaw" } } }
 ```
 
 We parse all JSON-LD blocks on the page, looking for `jobLocation.address.addressLocality` or `jobLocation.name`. If none found, we fall back to `<meta>` tags:
@@ -211,17 +202,18 @@ This is the most important step. We remove everything that isn't job content usi
 
 ```typescript
 $(
-  'script, style, link, meta, noscript, iframe, ' +        // metadata & embeds
-  'nav, header, footer, aside, ' +                           // layout sections
-  'sidebar, .sidebar, #sidebar, ' +                          // sidebars
-  '[role="navigation"], [role="banner"], [role="contentinfo"], ' + // ARIA landmarks
-  '.nav, .navbar, .menu, .footer, .header, ' +               // common class names
-  'form, button, select, input, textarea, ' +                 // interactive elements
-  '.social, .share, .comments, .related, .recommended'       // widgets
+  'script, style, link, meta, noscript, iframe, ' + // metadata & embeds
+    'nav, header, footer, aside, ' + // layout sections
+    'sidebar, .sidebar, #sidebar, ' + // sidebars
+    '[role="navigation"], [role="banner"], [role="contentinfo"], ' + // ARIA landmarks
+    '.nav, .navbar, .menu, .footer, .header, ' + // common class names
+    'form, button, select, input, textarea, ' + // interactive elements
+    '.social, .share, .comments, .related, .recommended', // widgets
 ).remove();
 ```
 
 The rationale:
+
 - **script, style, link, meta, noscript** — not visible content
 - **nav, header, footer, aside** — semantic HTML5 layout tags
 - **sidebar, .sidebar, #sidebar** — common sidebar class
@@ -325,6 +317,7 @@ async function getBrowser() {
 ```
 
 Important: Playwright is dynamically `import()`'d (not a static import). This means:
+
 - Vite doesn't bundle it during development (it would crash on native modules)
 - It's only loaded when actually needed (first time a Cloudflare site is encountered)
 
@@ -357,10 +350,10 @@ async function fetchWithPlaywright(url: string): Promise<string> {
   const page = await context.newPage();
   try {
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 15000 });
-    if (await page.title().then(t => isCloudflareChallenge(`<title>${t}</title>`))) {
+    if (await page.title().then((t) => isCloudflareChallenge(`<title>${t}</title>`))) {
       await page.waitForFunction(
         () => !document.title.includes('Just a moment'),
-        { timeout: PW_TIMEOUT_MS }  // 30 seconds
+        { timeout: PW_TIMEOUT_MS }, // 30 seconds
       );
       await page.waitForTimeout(2000);
     }
@@ -379,20 +372,25 @@ File: `src/utils/utils.ts`, lines 287-292
 The browser instance is cleaned up when the server shuts down:
 
 ```typescript
-process.once('SIGTERM', () => { void closeBrowser(); });
-process.once('SIGINT', () => { void closeBrowser(); });
+process.once('SIGTERM', () => {
+  void closeBrowser();
+});
+process.once('SIGINT', () => {
+  void closeBrowser();
+});
 ```
 
 ### Comparison: Playwright vs other approaches
 
-| Approach | Pros | Cons |
-|----------|------|------|
-| Playwright | Works on any site, full JS execution | Heavy (120MB+ with Chromium), slow (5-15s per page) |
-| cloudscraper | Lightweight | Deprecated, doesn't always work, not Bun-compatible |
-| Scraping API (ScrapingBee) | No local overhead, works everywhere | Costs money, network latency |
-| curl-impersonate | Lightweight, fast | Separate binary, not a JS library |
+| Approach                   | Pros                                 | Cons                                                |
+| -------------------------- | ------------------------------------ | --------------------------------------------------- |
+| Playwright                 | Works on any site, full JS execution | Heavy (120MB+ with Chromium), slow (5-15s per page) |
+| cloudscraper               | Lightweight                          | Deprecated, doesn't always work, not Bun-compatible |
+| Scraping API (ScrapingBee) | No local overhead, works everywhere  | Costs money, network latency                        |
+| curl-impersonate           | Lightweight, fast                    | Separate binary, not a JS library                   |
 
 Playwright was chosen because:
+
 - It reliably bypasses Cloudflare (tested with Pracuj.pl)
 - It's a standard npm package
 - It runs locally without external services
@@ -424,13 +422,13 @@ function logParseFailure(entry): string {
 
 ### Failure modes
 
-| Scenario | Detection | User-visible message |
-|----------|-----------|---------------------|
-| Invalid URL | `new URL(url)` throws | "Invalid URL" → JSON error with logId |
-| LinkedIn parse fails | `getLinkedInJobMarkDown` returns null | "Could not parse job description" |
-| Generic fetch fails | fetch throws or returns Cloudflare | Automatic Playwright fallback |
-| Playwright fails | `fetchWithPlaywright` throws | "Cloudflare challenge could not be bypassed" |
-| No content extracted | bodyText < 100 chars | "No meaningful content extracted" |
+| Scenario             | Detection                             | User-visible message                         |
+| -------------------- | ------------------------------------- | -------------------------------------------- |
+| Invalid URL          | `new URL(url)` throws                 | "Invalid URL" → JSON error with logId        |
+| LinkedIn parse fails | `getLinkedInJobMarkDown` returns null | "Could not parse job description"            |
+| Generic fetch fails  | fetch throws or returns Cloudflare    | Automatic Playwright fallback                |
+| Playwright fails     | `fetchWithPlaywright` throws          | "Cloudflare challenge could not be bypassed" |
+| No content extracted | bodyText < 100 chars                  | "No meaningful content extracted"            |
 
 ### How the API returns errors
 
@@ -442,13 +440,7 @@ return new Response(
     error: 'Could not parse job description from the URL. Please paste the job description manually.',
     logId: result.logId,
   }),
-  {
-    status: 400,
-    headers: {
-      'Content-Type': 'application/json',
-      'X-Log-Id': result.logId,
-    },
-  }
+  { status: 400, headers: { 'Content-Type': 'application/json', 'X-Log-Id': result.logId } },
 );
 ```
 
@@ -506,18 +498,18 @@ Results (title, location, score, criteria) returned to frontend
 
 ## Glossary
 
-| Term | Definition |
-|------|------------|
-| **ATS** | Applicant Tracking System — software used by companies to manage job applications and screen resumes |
-| **Cheerio** | A fast, lightweight library for parsing and manipulating HTML on the server (like jQuery but for Node.js/Bun) |
-| **Cloudflare challenge** | A JavaScript-based verification page that Cloudflare presents to detect bots vs real browsers |
-| **CSS selector** | A pattern used to select HTML elements, e.g., `.top-card-layout__title` selects elements with that class |
-| **Dynamic import** | `import('module')` syntax that loads a module at runtime, not at startup |
-| **Headless browser** | A web browser without a graphical user interface, controlled programmatically |
-| **JSON-LD** | JSON for Linked Data — a way to embed structured data in web pages using `<script type="application/ld+json">` |
-| **Playwright** | A browser automation library that can control Chromium, Firefox, and WebKit |
-| **Schema.org** | A vocabulary for structured data on the internet, used by job boards to describe job postings |
-| **SSR** | Server-Side Rendering — rendering web pages on the server instead of in the browser |
-| **Turndown** | An HTML to Markdown converter, used to transform job descriptions into a clean format for AI processing |
-| **User-Agent** | An HTTP header that identifies the client software (browser, bot, etc.) to the server |
-| **Vite optimizeDeps** | Vite's pre-bundling mechanism that uses esbuild to speed up development by pre-transforming dependencies |
+| Term                     | Definition                                                                                                     |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| **ATS**                  | Applicant Tracking System — software used by companies to manage job applications and screen resumes           |
+| **Cheerio**              | A fast, lightweight library for parsing and manipulating HTML on the server (like jQuery but for Node.js/Bun)  |
+| **Cloudflare challenge** | A JavaScript-based verification page that Cloudflare presents to detect bots vs real browsers                  |
+| **CSS selector**         | A pattern used to select HTML elements, e.g., `.top-card-layout__title` selects elements with that class       |
+| **Dynamic import**       | `import('module')` syntax that loads a module at runtime, not at startup                                       |
+| **Headless browser**     | A web browser without a graphical user interface, controlled programmatically                                  |
+| **JSON-LD**              | JSON for Linked Data — a way to embed structured data in web pages using `<script type="application/ld+json">` |
+| **Playwright**           | A browser automation library that can control Chromium, Firefox, and WebKit                                    |
+| **Schema.org**           | A vocabulary for structured data on the internet, used by job boards to describe job postings                  |
+| **SSR**                  | Server-Side Rendering — rendering web pages on the server instead of in the browser                            |
+| **Turndown**             | An HTML to Markdown converter, used to transform job descriptions into a clean format for AI processing        |
+| **User-Agent**           | An HTTP header that identifies the client software (browser, bot, etc.) to the server                          |
+| **Vite optimizeDeps**    | Vite's pre-bundling mechanism that uses esbuild to speed up development by pre-transforming dependencies       |

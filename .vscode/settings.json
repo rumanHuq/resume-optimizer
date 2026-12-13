@@ -1,7 +1,5 @@
 {
-  "[typescript][typescriptreact][javascript]": {
-    "editor.formatOnSave": false
-  },
+  "[typescript][typescriptreact][javascript]": { "editor.formatOnSave": false },
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit",
     "source.organizeImports": "explicit",
@@ -9,22 +7,11 @@
   },
   "editor.formatOnSave": true,
   "editor.wordWrapColumn": 120,
-  "emmet.includeLanguages": {
-    "javascript": "javascriptreact"
-  },
+  "emmet.includeLanguages": { "javascript": "javascriptreact" },
   "emmet.triggerExpansionOnTab": true,
-  "eslint.validate": [
-    "typescript",
-    "typescriptreact"
-  ],
-  "files.readonlyInclude": {
-    "**/routeTree.gen.ts": true
-  },
-  "files.watcherExclude": {
-    "**/routeTree.gen.ts": true
-  },
+  "eslint.validate": ["typescript", "typescriptreact"],
+  "files.readonlyInclude": { "**/routeTree.gen.ts": true },
+  "files.watcherExclude": { "**/routeTree.gen.ts": true },
   "js/ts.tsdk.path": "node_modules/typescript/bin",
-  "search.exclude": {
-    "**/routeTree.gen.ts": true
-  }
+  "search.exclude": { "**/routeTree.gen.ts": true }
 }

@@ -1,7 +1,4 @@
-export const aiModels = [
-  'ministral-3:3b-instruct-2512-q4_K_M',
-  'recursive/flint-v1.1:free',
-] as const;
+export const aiModels = ['ministral-3:3b-instruct-2512-q4_K_M', 'recursive/flint-v1.1:free'] as const;
 export type AiModel = (typeof aiModels)[number];
 
 export const SYSTEM_PROMPT = `

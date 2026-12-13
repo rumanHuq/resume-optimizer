@@ -1,4 +1,5 @@
 <!-- Give me details about how to run the project -->
+
 # Project Title
 
 A brief description of your project.
@@ -23,19 +24,19 @@ Step-by-step instructions to get the development environment running:
 
    ```bash
    git clone
-    ```
+   ```
 
 2. Navigate to the project directory:
 
-    ```bash
-    cd project-directory
-    ```
+   ```bash
+   cd project-directory
+   ```
 
 3. Install the dependencies:
 
-    ```bash
-    npm install
-    ```
+   ```bash
+   npm install
+   ```
 
 ### Running the Project
 

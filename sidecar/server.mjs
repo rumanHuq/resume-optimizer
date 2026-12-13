@@ -28,13 +28,21 @@ async function getBrowser() {
 async function fetchWithPlaywright(url) {
   const br = await getBrowser();
   const ctx = await br.newContext({
-    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    userAgent:
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
   });
   const page = await ctx.newPage();
   try {
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 15000 }).catch(() => {});
-    if (await page.title().then(t => t.includes('Just a moment')).catch(() => false)) {
-      await page.waitForFunction(() => !document.title.includes('Just a moment'), { timeout: 30000 }).catch(() => {});
+    if (
+      await page
+        .title()
+        .then((t) => t.includes('Just a moment'))
+        .catch(() => false)
+    ) {
+      await page
+        .waitForFunction(() => !document.title.includes('Just a moment'), { timeout: 30000 })
+        .catch(() => {});
       await page.waitForTimeout(2000);
     }
     return await page.content();
